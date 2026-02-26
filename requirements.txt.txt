@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+langgraph
+langgraph-checkpoint-sqlite
+pydantic
+pandas
+numpy
+streamlit
+requests

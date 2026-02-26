@@ -1,0 +1,31 @@
+version: '3.8'
+ 
+services:
+  api:
+    build: .
+    container_name: wtchp_backend
+    # uvicorn must bind to 0.0.0.0 in Docker to be accessible
+    command: uvicorn main:api --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    networks:
+      - wtchp_net
+ 
+  frontend:
+    build: .
+    container_name: wtchp_frontend
+    command: streamlit run dashboard.py --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    depends_on:
+      - api
+    networks:
+      - wtchp_net
+ 
+networks:
+  wtchp_net:
+    driver: bridge
